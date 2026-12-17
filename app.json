@@ -2,7 +2,7 @@
   "expo": {
     "name": "Chuma",
     "slug": "chuma",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "chuma",
@@ -17,7 +17,8 @@
     },
     "android": {
       "package": "com.chuma.zm",
-      "versionCode": 19,
+      "googleServicesFile": "./google-services.json",
+      "versionCode": 21,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#0A5C36"
@@ -57,6 +58,14 @@
           "photosPermission": "Allow Chuma to access your photos so you can set a profile or group picture.",
           "cameraPermission": false,
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#075C3D",
+          "defaultChannel": "default"
         }
       ],
       "expo-font",
