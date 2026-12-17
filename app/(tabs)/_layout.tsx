@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { Tabs } from "expo-router";
 import { Home, Users, ArrowLeftRight, User } from "lucide-react-native";
 import { useRole } from "@/src/contexts/RoleContext";
+import { usePushNotifications } from "@/src/hooks/usePushNotifications";
 import {
   FloatingTabBar,
   TabBlurProvider,
@@ -16,6 +17,9 @@ export default function TabsLayout() {
   useEffect(() => {
     refresh();
   }, [refresh]);
+
+  // Signed in from here on: register for push and route tapped alerts.
+  usePushNotifications();
 
   return (
     // The provider + per-screen targets let the floating bar blur the focused

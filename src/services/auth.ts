@@ -5,6 +5,7 @@ import { clearPendingOnboarding } from "@/src/utils/onboarding";
 import { clearGroupDraft } from "@/src/utils/groupDraft";
 import { clearLocalAuthPrefs } from "@/src/utils/biometrics";
 import { resetBilling } from "./billing";
+import { unregisterPush, forgetPushToken } from "./push";
 
 export async function requestOtp(
   phone: string,
@@ -61,6 +62,8 @@ export async function updateProfile(payload: {
 }
 
 export async function logout() {
+  // First, while the auth token is still here: the API call needs it.
+  await unregisterPush();
   await clearToken();
   await clearCurrentUser();
   await clearPendingOnboarding();
@@ -92,5 +95,8 @@ export interface DeleteBlocker {
 export async function deleteAccount(): Promise<void> {
   // On 409 the ApiError carries `data.blockers`; let it propagate to the screen.
   await api("/auth/account", { method: "DELETE" });
+  // The server deleted the account's push tokens with it; an unregister call
+  // now would 401 and trip the session-expired redirect.
+  await forgetPushToken();
   await logout();
 }
